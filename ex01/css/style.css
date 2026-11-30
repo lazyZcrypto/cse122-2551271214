@@ -1,0 +1,58 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #ffffff;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.khung-tho {
+  width: 640px;
+  flex-shrink: 0;
+  padding: 24px;
+  background: #FFFDE7;
+  border: 1px solid #9E9E9E;
+  text-align: center;
+}
+
+.khung-tho h1 {
+  margin: 0 0 20px;
+  padding: 6px 0;
+  font-size: 26px;
+  color: #D40000;
+  background: #FFD9E6;
+}
+
+.kho1,
+.kho2,
+.kho3 {
+  margin: 0;
+  font-style: italic;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.kho1 {
+  color: #0033CC;
+}
+
+.kho2 {
+  color: #D40000;
+}
+
+.kho3 {
+  color: #0033CC;
+}
+
+.khung-tho hr {
+  width: 55%;
+  margin: 16px auto;
+  border: none;
+  border-top: 1px solid #0033CC;
+}
