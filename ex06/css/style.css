@@ -1,0 +1,77 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 32px 24px;
+  background: #FAF3E0;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.trang {
+  width: 820px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+.trang h1 {
+  margin: 0 0 20px;
+  font-size: 26px;
+  color: #E65100;
+  text-align: center;
+}
+
+.bo-cuc {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: start;
+}
+
+.cot-anh img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+table {
+  width: 100%;
+  background: #FFFFFF;
+  border-collapse: collapse;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+}
+
+thead th {
+  padding: 9px 12px;
+  background: #E65100;
+  color: #FFFFFF;
+  text-align: left;
+}
+
+thead th.cot-stt {
+  width: 60px;
+  text-align: center;
+}
+
+tbody td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #E0D6C2;
+}
+
+tbody td.cot-stt {
+  width: 60px;
+  text-align: center;
+}
+
+tbody tr:nth-child(odd) {
+  background: #FFFFFF;
+}
+
+tbody tr:nth-child(even) {
+  background: #FDF8EF;
+}
+
+tbody tr:last-child td {
+  border-bottom: none;
+}
