@@ -9,16 +9,16 @@ Kho bài làm môn **CSE122 – Lập trình Web**, gồm 7 bài tập HTML/CSS/
 | Thông tin | Nội dung |
 | --- | --- |
 | Họ và tên | (cập nhật họ tên trước khi nộp) |
-| MSSV | 00000000 |
+| MSSV | 2551271214 |
 | Lớp | (cập nhật lớp trước khi nộp) |
 | Môn học | CSE122 – Lập trình Web |
 
-> Trước khi nộp: đổi tên thư mục gốc `cse122-00000000` thành `cse122-<MSSV>` và điền đầy đủ thông tin cá nhân ở bảng trên.
+> Trước khi nộp: điền họ tên và lớp ở bảng trên; tên thư mục gốc và tên repo đã đúng chuẩn `cse122-2551271214`.
 
 ## Cấu trúc thư mục
 
 ```
-cse122-00000000/
+cse122-2551271214/
 ├── ex18/                 # Bài 18 – Bài viết "Bông điên điển"
 ├── ex19/                 # Bài 19 – Trang địa danh Mũi Né
 ├── ex20/                 # Bài 20 – Phòng thí nghiệm hiệu ứng ảnh
