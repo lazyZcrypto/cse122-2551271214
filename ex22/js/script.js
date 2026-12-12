@@ -2,7 +2,7 @@ const themeToggle = document.getElementById('themeToggle');
 const statusText = document.getElementById('statusText');
 
 themeToggle.addEventListener('click', function () {
-  const isDark = document.body.classList.toggle('dark');
+  const isDark = document.body.classList.toggle('toi');
 
   themeToggle.setAttribute('aria-pressed', String(isDark));
   statusText.textContent = isDark
