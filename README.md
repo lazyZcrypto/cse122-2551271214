@@ -1,8 +1,10 @@
 # Bài tập Lập trình Web – CSE122 (Bài 18 → 24)
 
+## Giới thiệu
+
 Kho bài làm môn **CSE122 – Lập trình Web**, gồm 7 bài tập HTML/CSS/JavaScript liên tiếp từ bài 18 đến bài 24. Mỗi bài nằm trong một thư mục riêng, phần HTML và CSS tách thành hai tệp độc lập, không dùng thư viện hay framework bên ngoài.
 
-## Thông tin sinh viên
+## Tác giả
 
 | Thông tin | Nội dung |
 | --- | --- |
@@ -58,4 +60,6 @@ Mỗi thư mục `exNN` gồm `index.html`, `css/style.css` và thư mục `imag
 
 - Bảng màu của từng bài được khai báo tập trung trong `:root` bằng CSS Variables, dễ đổi theme và bảo trì.
 - Tất cả ảnh đều có thuộc tính `width`/`height` gốc để hạn chế layout shift (CLS).
-- Bố cục dùng thẻ ngữ nghĩa (`header`, `main`, `nav`, `aside`, `figure`) và có media query cho màn hình nhỏ.
+- Bố cục dùng thẻ ngữ nghĩa (`header`, `main`, `nav`, `aside`, `figure`); mỗi trang có duy nhất một `h1` và heading tăng dần theo cấp.
+- Tên class/id giữ tiếng Việt không dấu để đồng bộ với nội dung bài học; màu sắc và kích thước dùng chung được quản lý qua CSS Variables.
+- Các liên kết `href="#"` trong menu, banner quảng cáo và nút bảng giá là liên kết minh hoạ theo yêu cầu bài tập, không có trang đích thực tế.
