@@ -6,7 +6,9 @@
 }
 
 body {
-  margin: 0;
+  box-sizing: border-box;
+  max-width: 1248px;
+  margin: 0 auto;
   padding: 16px 24px 32px;
   font-family: "Times New Roman", Times, serif;
   color: var(--text);

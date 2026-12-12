@@ -64,4 +64,5 @@ Mỗi thư mục `exNN` gồm `index.html`, `css/style.css` và thư mục `imag
 - Các thành phần được đề bài đặt tên riêng giữ đúng selector trong bảng mô tả: `.cot-bai`, `.khung-anh`, `.thanh-nut`, `#song`, vùng `qc`, `body.toi` với bộ biến `--nen`/`--chu`/`--the`/`--vien`/`--nhan`, `.o-anh`, `.lop-phu`, `.goi.hot`; các thành phần phụ dùng tên tiếng Anh. Nội dung hiển thị là tiếng Việt bám sát đề.
 - Ảnh minh hoạ luôn được đặt `height: auto` (kèm `max-width` khi cần) để giữ đúng tỉ lệ gốc, không bị kéo dài hay đẩy nội dung xuống.
 - Cả 7 bài đều có media query cho màn hình nhỏ (điện thoại) và bố cục chuyển về một cột khi cần.
+- Nội dung các bài 18, 19, 22, 24 được giới hạn bề rộng và canh giữa để dòng chữ, thẻ giá không bị kéo dài trên màn hình lớn; bài 21 giữ dạng cổng thông tin toàn màn hình theo đề.
 - Các liên kết `href="#"` trong menu, banner quảng cáo và nút bảng giá là liên kết minh hoạ theo yêu cầu bài tập, không có trang đích thực tế.

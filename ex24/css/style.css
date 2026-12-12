@@ -24,6 +24,8 @@ body {
 }
 
 .page {
+  max-width: 1240px;
+  margin: 0 auto;
   padding: 36px 20px 60px;
 }
 
