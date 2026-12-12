@@ -1,89 +1,89 @@
 :root {
-  --nen: #ffffff;
-  --chu: #0f172a;
-  --the: #f1f5f9;
-  --vien: #e2e8f0;
-  --nhan: #2563eb;
-  --cong-gat: #cbd5e1;
-  --cham: #ffffff;
+  --bg: #ffffff;
+  --text: #0f172a;
+  --card: #f1f5f9;
+  --border: #e2e8f0;
+  --accent: #2563eb;
+  --toggle-bg: #cbd5e1;
+  --knob: #ffffff;
 }
 
-body.toi {
-  --nen: #0f172a;
-  --chu: #e2e8f0;
-  --the: #1e293b;
-  --vien: #334155;
-  --nhan: #60a5fa;
-  --cong-gat: #60a5fa;
+body.dark {
+  --bg: #0f172a;
+  --text: #e2e8f0;
+  --card: #1e293b;
+  --border: #334155;
+  --accent: #60a5fa;
+  --toggle-bg: #60a5fa;
 }
 
 body {
   margin: 0;
-  background: var(--nen);
-  color: var(--chu);
+  background: var(--bg);
+  color: var(--text);
   font-family: Arial, Helvetica, sans-serif;
   transition: background-color 0.4s ease, color 0.4s ease;
 }
 
-.trang {
+.page {
   padding: 24px 24px 48px;
 }
 
-.thanh-dau {
+.top-bar {
   display: flex;
   justify-content: space-between;
   align-items: center;
   margin-bottom: 26px;
 }
 
-.thanh-dau h1 {
+.top-bar h1 {
   margin: 0;
   font-size: 32px;
 }
 
-.cong-gat {
+.toggle {
   position: relative;
   width: 64px;
   height: 32px;
   padding: 0;
   border: none;
   border-radius: 999px;
-  background: var(--cong-gat);
+  background: var(--toggle-bg);
   cursor: pointer;
   transition: background-color 0.35s ease;
 }
 
-.cham {
+.knob {
   position: absolute;
   top: 4px;
   left: 4px;
   width: 24px;
   height: 24px;
   border-radius: 50%;
-  background: var(--cham);
+  background: var(--knob);
   transition: transform 0.35s ease;
 }
 
-body.toi .cham {
+body.dark .knob {
   transform: translateX(32px);
 }
 
-.the {
+.card {
   margin-bottom: 18px;
   padding: 18px 22px;
-  border: 1px solid var(--vien);
+  border: 1px solid var(--border);
   border-radius: 12px;
-  background: var(--the);
+  background: var(--card);
   transition: background-color 0.4s ease, border-color 0.4s ease;
 }
 
-.the h2 {
+.card h2 {
   margin: 0 0 8px;
-  color: var(--nhan);
+  color: var(--accent);
   font-size: 19px;
 }
 
-.the p {
+.card p {
   margin: 0;
   font-size: 15.5px;
   line-height: 1.5;
@@ -97,18 +97,18 @@ code {
   font-size: 0.95em;
 }
 
-.trang-thai {
+.status {
   margin: 24px 0 0;
   font-size: 14px;
   opacity: 0.75;
 }
 
 @media (max-width: 600px) {
-  .trang {
+  .page {
     padding: 20px 18px 36px;
   }
 
-  .thanh-dau h1 {
+  .top-bar h1 {
     font-size: 24px;
   }
 }

@@ -1,11 +1,11 @@
-const congGat = document.getElementById('congGat');
-const trangThai = document.getElementById('trangThai');
+const themeToggle = document.getElementById('themeToggle');
+const statusText = document.getElementById('statusText');
 
-congGat.addEventListener('click', function () {
-  const dangToi = document.body.classList.toggle('toi');
+themeToggle.addEventListener('click', function () {
+  const isDark = document.body.classList.toggle('dark');
 
-  congGat.setAttribute('aria-pressed', String(dangToi));
-  trangThai.textContent = dangToi
+  themeToggle.setAttribute('aria-pressed', String(isDark));
+  statusText.textContent = isDark
     ? 'Đây là giao diện ở chế độ TỐI (đang bật).'
     : 'Đây là giao diện ở chế độ SÁNG (đang bật).';
 });
