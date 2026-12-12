@@ -1,27 +1,27 @@
 :root {
-  --chu: #111;
-  --vang: #C9A227;
-  --vang-sang: #fff2bf;
-  --vang-dam: #a9801a;
-  --cam: #E07B00;
-  --do: #b02a1e;
+  --text: #111;
+  --gold: #C9A227;
+  --gold-light: #fff2bf;
+  --gold-dark: #a9801a;
+  --orange: #E07B00;
+  --red: #b02a1e;
 }
 
 body {
   margin: 0;
   padding: 24px;
   font-family: "Times New Roman", Times, serif;
-  color: var(--chu);
+  color: var(--text);
 }
 
-.khung {
+.layout {
   display: grid;
   grid-template-columns: 300px 1fr;
   gap: 44px;
   align-items: start;
 }
 
-.cot-anh img {
+.media-col img {
   display: block;
   width: 100%;
   border-radius: 8px;
@@ -30,35 +30,35 @@ body {
 
 h1 {
   margin: 0 0 22px;
-  color: var(--vang);
+  color: var(--gold);
   font-size: 28px;
   font-weight: 700;
-  text-shadow: 1px 1px 0 var(--vang-sang), 2px 2px 0 var(--vang-dam), 4px 5px 7px rgba(0, 0, 0, 0.45);
+  text-shadow: 1px 1px 0 var(--gold-light), 2px 2px 0 var(--gold-dark), 4px 5px 7px rgba(0, 0, 0, 0.45);
 }
 
-.hop-noi-dung {
+.content-box {
   padding: 22px 26px;
-  border: 2px dashed var(--cam);
+  border: 2px dashed var(--orange);
   border-radius: 8px;
 }
 
-.hop-noi-dung p {
+.content-box p {
   margin: 0 0 16px;
   font-size: 17px;
   line-height: 1.6;
   text-align: justify;
 }
 
-.hop-noi-dung p:last-child {
+.content-box p:last-child {
   margin-bottom: 0;
 }
 
-.hop-noi-dung strong {
-  color: var(--do);
+.content-box strong {
+  color: var(--red);
 }
 
 @media (max-width: 768px) {
-  .khung {
+  .layout {
     grid-template-columns: 1fr;
     gap: 24px;
   }
