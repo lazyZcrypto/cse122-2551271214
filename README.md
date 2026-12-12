@@ -8,9 +8,9 @@ Kho bài làm môn **CSE122 – Lập trình Web**, gồm 7 bài tập HTML/CSS/
 
 | Thông tin | Nội dung |
 | --- | --- |
-| Họ và tên | (cập nhật họ tên trước khi nộp) |
-| MSSV | 00000000 |
-| Lớp | (cập nhật lớp trước khi nộp) |
+| Họ và tên | Nguyễn Thị Tâm |
+| MSSV | 2551271214 |
+| Lớp | 67ANM1 |
 | Môn học | CSE122 – Lập trình Web |
 
 > Trước khi nộp: đổi tên thư mục gốc `cse122-00000000` thành `cse122-<MSSV>` và điền đầy đủ thông tin cá nhân ở bảng trên.
