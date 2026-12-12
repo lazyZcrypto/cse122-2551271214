@@ -25,20 +25,21 @@ h1 span {
   font-weight: 400;
 }
 
-.article-grid {
+.cot-bai {
   display: grid;
   grid-template-columns: 2fr 1fr;
   gap: 24px;
+  align-items: start;
 }
 
-.article-grid p {
+.cot-bai p {
   margin: 0 0 18px;
   font-size: 17px;
   line-height: 1.55;
   text-align: justify;
 }
 
-.article-grid p:first-of-type::first-letter {
+.cot-bai p:first-of-type::first-letter {
   float: left;
   padding: 2px 6px 0 0;
   color: var(--orange);
@@ -50,6 +51,8 @@ h1 span {
 .article-media img {
   display: block;
   width: 100%;
+  max-width: 320px;
+  height: auto;
   border-radius: 8px;
 }
 
@@ -82,8 +85,12 @@ aside li {
 }
 
 @media (max-width: 768px) {
-  .article-grid {
+  .cot-bai {
     grid-template-columns: 1fr;
+  }
+
+  .article-media img {
+    margin: 0 auto;
   }
 
   aside ul {
