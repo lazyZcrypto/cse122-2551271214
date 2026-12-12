@@ -1,15 +1,15 @@
 :root {
-  --nen: #141619;
-  --nen-khung: #1c2226;
-  --vien-nut: #3b4046;
-  --nen-nut: #2b2f33;
-  --nen-nut-hover: #3a4046;
-  --chu-nut: #e8e8e8;
-  --nhan: #0d6efd;
-  --trang: #fff;
-  --vang-1: #c9962c;
-  --vang-2: #fff3b0;
-  --vang-3: #f7d774;
+  --bg: #141619;
+  --frame-bg: #1c2226;
+  --btn-border: #3b4046;
+  --btn-bg: #2b2f33;
+  --btn-bg-hover: #3a4046;
+  --btn-text: #e8e8e8;
+  --accent: #0d6efd;
+  --white: #fff;
+  --gold-1: #c9962c;
+  --gold-2: #fff3b0;
+  --gold-3: #f7d774;
 }
 
 * {
@@ -19,15 +19,15 @@
 body {
   margin: 0;
   min-height: 100vh;
-  background: var(--nen);
+  background: var(--bg);
   font-family: Arial, Helvetica, sans-serif;
 }
 
-.phong-lab {
+.lab {
   padding: 44px 20px 56px;
 }
 
-.chi-doc {
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -39,17 +39,17 @@ body {
   border: 0;
 }
 
-.khung-anh {
+.image-frame {
   width: 520px;
   max-width: 100%;
   margin: 0 auto 18px;
   padding: 20px 24px 16px;
   border-radius: 12px;
-  background: var(--nen-khung);
+  background: var(--frame-bg);
   text-align: center;
 }
 
-.khung-anh img {
+.image-frame img {
   display: block;
   width: 340px;
   max-width: 100%;
@@ -58,21 +58,21 @@ body {
   transition: filter 0.45s ease, transform 0.45s ease, opacity 0.45s ease;
 }
 
-.chu-nghe-thuat {
+.art-title {
   margin: 10px 0 0;
   font-family: "Times New Roman", Times, serif;
   font-size: 44px;
   font-style: italic;
   font-weight: 700;
   text-align: center;
-  background: linear-gradient(90deg, var(--vang-1), var(--vang-2), var(--vang-3), var(--vang-1));
+  background: linear-gradient(90deg, var(--gold-1), var(--gold-2), var(--gold-3), var(--gold-1));
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
   color: transparent;
 }
 
-.thanh-nut {
+.button-bar {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -81,40 +81,58 @@ body {
   margin: 0 auto;
 }
 
-.nut {
+.btn {
   padding: 10px 16px;
-  border: 1px solid var(--vien-nut);
+  border: 1px solid var(--btn-border);
   border-radius: 8px;
-  background: var(--nen-nut);
-  color: var(--chu-nut);
+  background: var(--btn-bg);
+  color: var(--btn-text);
   font: 600 15px/1 Arial, Helvetica, sans-serif;
   cursor: pointer;
   transition: background 0.25s ease, border-color 0.25s ease;
 }
 
-.nut:hover {
-  background: var(--nen-nut-hover);
+.btn:hover {
+  background: var(--btn-bg-hover);
 }
 
-.nut.dang-chon {
-  background: var(--nhan);
-  border-color: var(--nhan);
-  color: var(--trang);
+.btn.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--white);
 }
 
-.hieu-ung-gray { filter: grayscale(1); }
-.hieu-ung-xray { filter: grayscale(1) invert(1); }
-.hieu-ung-invert { filter: invert(1); }
-.hieu-ung-fliph { transform: scaleX(-1); }
-.hieu-ung-flipv { transform: scaleY(-1); }
-.hieu-ung-glow { filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.9)); }
-.hieu-ung-shadow { filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.75)); }
-.hieu-ung-bold-shadow { filter: drop-shadow(10px 10px 0 rgba(0, 0, 0, 0.9)); }
-.hieu-ung-dropshadow { filter: drop-shadow(10px 10px 12px rgba(0, 0, 0, 0.65)); }
-.hieu-ung-blur { filter: blur(4px); }
-.hieu-ung-wave { filter: url(#song); }
-.hieu-ung-mask {
+.effect-gray { filter: grayscale(1); }
+.effect-xray { filter: grayscale(1) invert(1); }
+.effect-invert { filter: invert(1); }
+.effect-fliph { transform: scaleX(-1); }
+.effect-flipv { transform: scaleY(-1); }
+.effect-glow { filter: brightness(1.1) drop-shadow(0 0 14px rgba(255, 215, 0, 0.9)); }
+.effect-shadow { filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.75)); }
+.effect-bold-shadow { filter: drop-shadow(10px 10px 0 rgba(0, 0, 0, 0.9)); }
+.effect-dropshadow { filter: drop-shadow(10px 10px 12px rgba(0, 0, 0, 0.65)); }
+.effect-blur { filter: blur(4px); }
+.effect-wave { filter: url(#wave-filter); }
+.effect-mask {
   -webkit-mask-image: radial-gradient(circle, #000 55%, transparent 72%);
   mask-image: radial-gradient(circle, #000 55%, transparent 72%);
 }
-.hieu-ung-alpha { filter: opacity(0.45); }
+.effect-alpha { filter: opacity(0.45); }
+
+@media (max-width: 600px) {
+  .lab {
+    padding: 28px 14px 40px;
+  }
+
+  .image-frame {
+    padding: 16px 16px 12px;
+  }
+
+  .image-frame img {
+    width: 100%;
+  }
+
+  .art-title {
+    font-size: 32px;
+  }
+}

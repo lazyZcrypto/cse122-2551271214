@@ -8,48 +8,48 @@
 </head>
 <body>
 
-  <main class="phong-lab">
-    <h1 class="chi-doc">Phòng thí nghiệm hiệu ứng ảnh</h1>
+  <main class="lab">
+    <h1 class="visually-hidden">Phòng thí nghiệm hiệu ứng ảnh</h1>
 
-    <div class="khung-anh">
-      <img id="anh" class="anh-hieu-ung hieu-ung-gray" src="images/hoahong.gif" alt="Hoa hồng" width="640" height="640">
-      <p class="chu-nghe-thuat">Special For You</p>
+    <div class="image-frame">
+      <img id="image" class="effect-image effect-gray" src="images/hoahong.gif" alt="Hoa hồng" width="640" height="640">
+      <p class="art-title">Special For You</p>
     </div>
 
-    <div class="thanh-nut">
-      <button type="button" class="nut dang-chon" data-hieu-ung="gray">Gray</button>
-      <button type="button" class="nut" data-hieu-ung="xray">Xray</button>
-      <button type="button" class="nut" data-hieu-ung="invert">Invert</button>
-      <button type="button" class="nut" data-hieu-ung="fliph">FlipH</button>
-      <button type="button" class="nut" data-hieu-ung="flipv">FlipV</button>
-      <button type="button" class="nut" data-hieu-ung="glow">Glow</button>
-      <button type="button" class="nut" data-hieu-ung="shadow">Shadow</button>
-      <button type="button" class="nut" data-hieu-ung="bold-shadow">Bold Shadow</button>
-      <button type="button" class="nut" data-hieu-ung="dropshadow">DropShadow</button>
-      <button type="button" class="nut" data-hieu-ung="blur">Blur</button>
-      <button type="button" class="nut" data-hieu-ung="wave">Wave</button>
-      <button type="button" class="nut" data-hieu-ung="mask">Mask</button>
-      <button type="button" class="nut" data-hieu-ung="alpha">Alpha</button>
+    <div class="button-bar">
+      <button type="button" class="btn active" data-effect="gray">Gray</button>
+      <button type="button" class="btn" data-effect="xray">Xray</button>
+      <button type="button" class="btn" data-effect="invert">Invert</button>
+      <button type="button" class="btn" data-effect="fliph">FlipH</button>
+      <button type="button" class="btn" data-effect="flipv">FlipV</button>
+      <button type="button" class="btn" data-effect="glow">Glow</button>
+      <button type="button" class="btn" data-effect="shadow">Shadow</button>
+      <button type="button" class="btn" data-effect="bold-shadow">Bold Shadow</button>
+      <button type="button" class="btn" data-effect="dropshadow">DropShadow</button>
+      <button type="button" class="btn" data-effect="blur">Blur</button>
+      <button type="button" class="btn" data-effect="wave">Wave</button>
+      <button type="button" class="btn" data-effect="mask">Mask</button>
+      <button type="button" class="btn" data-effect="alpha">Alpha</button>
     </div>
 
   </main>
 
   <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <filter id="song">
+    <filter id="wave-filter">
       <feTurbulence type="fractalNoise" baseFrequency="0.012 0.03" numOctaves="2" seed="3" result="noise"></feTurbulence>
       <feDisplacementMap in="SourceGraphic" in2="noise" scale="14" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
     </filter>
   </svg>
 
   <script>
-    const anh = document.getElementById('anh');
-    const cacNut = document.querySelectorAll('.nut');
+    const image = document.getElementById('image');
+    const buttons = document.querySelectorAll('.btn');
 
-    cacNut.forEach(function (nut) {
-      nut.addEventListener('click', function () {
-        cacNut.forEach(function (n) { n.classList.remove('dang-chon'); });
-        nut.classList.add('dang-chon');
-        anh.className = 'anh-hieu-ung hieu-ung-' + nut.dataset.hieuUng;
+    buttons.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        buttons.forEach(function (n) { n.classList.remove('active'); });
+        btn.classList.add('active');
+        image.className = 'effect-image effect-' + btn.dataset.effect;
       });
     });
   </script>
