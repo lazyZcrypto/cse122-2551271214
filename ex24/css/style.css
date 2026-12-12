@@ -50,7 +50,7 @@ header p {
   align-items: center;
 }
 
-.plan {
+.goi {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -72,7 +72,7 @@ header p {
   letter-spacing: 0.6px;
 }
 
-.plan h2 {
+.goi h2 {
   margin: 12px 0 6px;
   font-size: 20px;
 }
@@ -128,7 +128,7 @@ header p {
   background: var(--primary-dark);
 }
 
-.plan.featured {
+.goi.hot {
   padding-top: 32px;
   padding-bottom: 32px;
   border: 2px solid var(--primary);
@@ -143,7 +143,7 @@ header p {
     margin: 0 auto;
   }
 
-  .plan.featured {
+  .goi.hot {
     transform: none;
   }
 }
