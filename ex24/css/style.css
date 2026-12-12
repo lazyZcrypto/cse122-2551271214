@@ -1,15 +1,15 @@
 :root {
-  --chu: #0f172a;
-  --chu-phu: #64748b;
-  --chu-mo: #475569;
-  --nen: #e9edfb;
-  --trang: #fff;
-  --chinh: #4f46e5;
-  --chinh-dam: #4338ca;
-  --nhan-nen: #e0e7ff;
-  --nut-nen: #eef2ff;
-  --bong-the: rgba(15, 23, 42, 0.08);
-  --bong-noi: rgba(79, 70, 229, 0.22);
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --text-soft: #475569;
+  --bg: #e9edfb;
+  --white: #fff;
+  --primary: #4f46e5;
+  --primary-dark: #4338ca;
+  --badge-bg: #e0e7ff;
+  --btn-bg: #eef2ff;
+  --shadow-card: rgba(15, 23, 42, 0.08);
+  --shadow-featured: rgba(79, 70, 229, 0.22);
 }
 
 * {
@@ -19,11 +19,11 @@
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  color: var(--chu);
-  background: var(--nen);
+  color: var(--text);
+  background: var(--bg);
 }
 
-.trang {
+.page {
   padding: 36px 20px 60px;
 }
 
@@ -39,111 +39,111 @@ header h1 {
 
 header p {
   margin: 0;
-  color: var(--chu-phu);
+  color: var(--text-muted);
   font-size: 16px;
 }
 
-.bang-gia {
+.pricing {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 24px;
   align-items: center;
 }
 
-.goi {
+.plan {
   display: flex;
   flex-direction: column;
   align-items: center;
   padding: 26px 22px;
   border-radius: 16px;
-  background: var(--trang);
+  background: var(--white);
   text-align: center;
-  box-shadow: 0 8px 20px var(--bong-the);
+  box-shadow: 0 8px 20px var(--shadow-card);
 }
 
-.nhan {
+.badge {
   display: inline-block;
   padding: 5px 14px;
   border-radius: 999px;
-  background: var(--nhan-nen);
-  color: var(--chinh);
+  background: var(--badge-bg);
+  color: var(--primary);
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.6px;
 }
 
-.goi h2 {
+.plan h2 {
   margin: 12px 0 6px;
   font-size: 20px;
 }
 
-.gia {
+.price {
   margin: 0 0 18px;
 }
 
-.gia .so {
+.price .amount {
   font-size: 44px;
   font-weight: 800;
   letter-spacing: -1px;
 }
 
-.gia .dv {
+.price .unit {
   margin-left: 4px;
-  color: var(--chu-phu);
+  color: var(--text-muted);
   font-size: 14px;
 }
 
-.quyen-loi {
+.benefits {
   margin: 0 0 22px;
   padding: 0;
   list-style: none;
-  color: var(--chu-mo);
+  color: var(--text-soft);
   font-size: 15.5px;
   line-height: 2.05;
 }
 
-.nut {
+.btn {
   display: block;
   width: 100%;
   padding: 12px;
   border-radius: 8px;
-  background: var(--nut-nen);
-  color: var(--chu);
+  background: var(--btn-bg);
+  color: var(--text);
   font-weight: 700;
   text-align: center;
   text-decoration: none;
   transition: background 0.25s ease;
 }
 
-.nut:hover {
-  background: var(--nhan-nen);
+.btn:hover {
+  background: var(--badge-bg);
 }
 
-.nut-chinh {
-  background: var(--chinh);
-  color: var(--trang);
+.btn-primary {
+  background: var(--primary);
+  color: var(--white);
 }
 
-.nut-chinh:hover {
-  background: var(--chinh-dam);
+.btn-primary:hover {
+  background: var(--primary-dark);
 }
 
-.goi.hot {
+.plan.featured {
   padding-top: 32px;
   padding-bottom: 32px;
-  border: 2px solid var(--chinh);
+  border: 2px solid var(--primary);
   transform: translateY(-10px);
-  box-shadow: 0 20px 40px var(--bong-noi);
+  box-shadow: 0 20px 40px var(--shadow-featured);
 }
 
 @media (max-width: 900px) {
-  .bang-gia {
+  .pricing {
     grid-template-columns: 1fr;
     max-width: 420px;
     margin: 0 auto;
   }
 
-  .goi.hot {
+  .plan.featured {
     transform: none;
   }
 }
