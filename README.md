@@ -13,12 +13,10 @@ Kho bài làm môn **CSE122 – Lập trình Web**, gồm 7 bài tập HTML/CSS/
 | Lớp | 67ANM1 |
 | Môn học | CSE122 – Lập trình Web |
 
-> Trước khi nộp: đổi tên thư mục gốc `cse122-00000000` thành `cse122-<MSSV>` và điền đầy đủ thông tin cá nhân ở bảng trên.
-
 ## Cấu trúc thư mục
 
 ```
-cse122-00000000/
+cse122-2551271214/
 ├── ex18/                 # Bài 18 – Bài viết "Bông điên điển"
 ├── ex19/                 # Bài 19 – Trang địa danh Mũi Né
 ├── ex20/                 # Bài 20 – Phòng thí nghiệm hiệu ứng ảnh
