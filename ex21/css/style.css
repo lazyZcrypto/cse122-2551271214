@@ -21,10 +21,10 @@ body {
 
 .portal {
   display: grid;
-  grid-template-columns: 200px 1fr 140px;
+  grid-template-columns: 200px 1fr 160px;
   grid-template-areas:
     "banner banner banner"
-    "menu main ads";
+    "menu main qc";
   grid-template-rows: auto 1fr;
   min-height: 100vh;
 }
@@ -132,17 +132,18 @@ body {
   font-weight: 700;
 }
 
-.ads {
-  grid-area: ads;
+.qc {
+  grid-area: qc;
   display: flex;
   flex-direction: column;
   gap: 12px;
   padding: 10px;
 }
 
-.ads img {
+.qc img {
   display: block;
   width: 100%;
+  height: auto;
   border: 1px solid var(--border-light);
   border-radius: 6px;
   background: var(--white);
@@ -156,7 +157,7 @@ body {
       "banner"
       "menu"
       "main"
-      "ads";
+      "qc";
     min-height: 0;
   }
 
@@ -164,12 +165,12 @@ body {
     flex-wrap: wrap;
   }
 
-  .ads {
+  .qc {
     flex-direction: row;
     justify-content: center;
   }
 
-  .ads a {
+  .qc a {
     width: 45%;
   }
 }
