@@ -1,55 +1,55 @@
 :root {
-  --chu: #0f172a;
-  --chu-phu: #64748b;
-  --trang: #fff;
-  --bong: rgba(15, 23, 42, 0.15);
+  --text: #0f172a;
+  --text-muted: #64748b;
+  --white: #fff;
+  --shadow: rgba(15, 23, 42, 0.15);
 }
 
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
-  color: var(--chu);
-  background: var(--trang);
+  color: var(--text);
+  background: var(--white);
 }
 
-.trang {
+.page {
   max-width: 1200px;
   margin: 0 auto;
   padding: 32px 20px 48px;
 }
 
-.dau-trang {
+.page-header {
   margin-bottom: 26px;
   text-align: center;
 }
 
-.dau-trang h1 {
+.page-header h1 {
   margin: 0 0 8px;
   font-size: 34px;
   letter-spacing: -0.5px;
 }
 
-.dau-trang p {
+.page-header p {
   margin: 0;
-  color: var(--chu-phu);
+  color: var(--text-muted);
   font-size: 16px;
 }
 
-.luoi-anh {
+.gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 20px;
 }
 
-.o-anh {
+.photo-card {
   position: relative;
   margin: 0;
   border-radius: 12px;
   overflow: hidden;
-  box-shadow: 0 6px 18px var(--bong);
+  box-shadow: 0 6px 18px var(--shadow);
 }
 
-.o-anh img {
+.photo-card img {
   display: block;
   width: 100%;
   height: 180px;
@@ -57,34 +57,34 @@ body {
   transition: transform 0.5s ease;
 }
 
-.o-anh:hover img {
+.photo-card:hover img {
   transform: scale(1.12);
 }
 
-.lop-phu {
+.overlay {
   position: absolute;
   right: 0;
   bottom: 0;
   left: 0;
   padding: 40px 16px 12px;
   background: linear-gradient(to top, rgba(0, 0, 0, 0.78), rgba(0, 0, 0, 0));
-  color: var(--trang);
+  color: var(--white);
   font-size: 19px;
   font-weight: 700;
 }
 
 @media (max-width: 900px) {
-  .luoi-anh {
+  .gallery {
     grid-template-columns: repeat(2, 1fr);
   }
 }
 
 @media (max-width: 600px) {
-  .luoi-anh {
+  .gallery {
     grid-template-columns: 1fr;
   }
 
-  .dau-trang h1 {
+  .page-header h1 {
     font-size: 26px;
   }
 }
