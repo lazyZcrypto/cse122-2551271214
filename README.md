@@ -42,7 +42,7 @@ Mỗi thư mục `exNN` gồm `index.html`, `css/style.css` và thư mục `imag
 | 19 | Mũi Né – Huyền bí và quyến rũ | Grid 2 cột, chữ tiêu đề nổi 3D bằng `text-shadow`, hộp viền đứt |
 | 20 | Phòng thí nghiệm hiệu ứng ảnh | 13 hiệu ứng `filter`/`transform`, SVG filter `feTurbulence`, mask, chuyển cảnh |
 | 21 | Hệ thống bài tập Lập trình Web | `grid-template-areas` 4 vùng, banner nền ảnh, media query cho mobile |
-| 22 | Chế độ Tối / Sáng | CSS Variables trong `:root`, ghi đè bằng `.toi`, JavaScript bật/tắt |
+| 22 | Chế độ Tối / Sáng | CSS Variables trong `:root`, ghi đè bằng `.dark`, JavaScript bật/tắt |
 | 23 | Thư viện ảnh – hiệu ứng hover | CSS Grid responsive, `transform: scale` khi hover, lớp phủ gradient |
 | 24 | Bảng giá khoá học | Grid 3 gói, làm nổi bật gói phổ biến, media query 1 cột |
 
@@ -61,5 +61,6 @@ Mỗi thư mục `exNN` gồm `index.html`, `css/style.css` và thư mục `imag
 - Bảng màu của từng bài được khai báo tập trung trong `:root` bằng CSS Variables, dễ đổi theme và bảo trì.
 - Tất cả ảnh đều có thuộc tính `width`/`height` gốc để hạn chế layout shift (CLS).
 - Bố cục dùng thẻ ngữ nghĩa (`header`, `main`, `nav`, `aside`, `figure`); mỗi trang có duy nhất một `h1` và heading tăng dần theo cấp.
-- Tên class/id giữ tiếng Việt không dấu để đồng bộ với nội dung bài học; màu sắc và kích thước dùng chung được quản lý qua CSS Variables.
+- Tên class/id và biến CSS dùng tiếng Anh theo quy ước chung của môn học; nội dung hiển thị vẫn là tiếng Việt bám sát đề bài.
+- Cả 7 bài đều có media query cho màn hình nhỏ (điện thoại) và bố cục chuyển về một cột khi cần.
 - Các liên kết `href="#"` trong menu, banner quảng cáo và nút bảng giá là liên kết minh hoạ theo yêu cầu bài tập, không có trang đích thực tế.
