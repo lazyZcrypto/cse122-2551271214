@@ -1,0 +1,18 @@
+# Hệ điều hành
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Trình soạn thảo / IDE
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+
+# Môi trường Node (nếu dùng công cụ hỗ trợ)
+node_modules/
+npm-debug.log*
+
+# Thư mục tạm khi kiểm thử giao diện
+_shots/
+*.log
