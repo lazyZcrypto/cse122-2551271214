@@ -1,0 +1,114 @@
+:root {
+  --nen-den: #000000;
+  --nen-trang: #FFFFFF;
+  --nen-xam: #eef0f2;
+  --do: #C62828;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 48px 16px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background: #f3f4f5;
+  font-family: "Times New Roman", Times, serif;
+}
+
+.khung-bai {
+  width: 520px;
+  max-width: 100%;
+  background: var(--nen-xam);
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+.tieu-de {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.dong-ho {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 28px 18px;
+  background: var(--nen-den);
+  border-radius: 16px;
+}
+
+.dong-ho img {
+  display: block;
+  height: auto;
+}
+
+.dong-ho .hai-cham {
+  animation: nhap-nhay 1s steps(1, end) infinite;
+}
+
+@keyframes nhap-nhay {
+  0%, 49% {
+    opacity: 1;
+  }
+
+  50%, 100% {
+    opacity: 0.15;
+  }
+}
+
+.vung-chao {
+  padding: 26px 28px 32px;
+}
+
+.loi-chao {
+  margin: 0;
+  padding: 18px 16px;
+  background: var(--nen-trang);
+  border-radius: 14px;
+  color: var(--do);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+
+@media (max-width: 520px) {
+  body {
+    padding: 24px 10px;
+  }
+
+  .dong-ho {
+    gap: 3px;
+    padding: 16px 8px;
+  }
+
+  .dong-ho img {
+    width: 11%;
+  }
+
+  .dong-ho .hai-cham {
+    width: 5.5%;
+  }
+
+  .vung-chao {
+    padding: 16px 12px 20px;
+  }
+
+  .loi-chao {
+    font-size: 30px;
+  }
+}
