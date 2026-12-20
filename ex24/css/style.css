@@ -61,6 +61,33 @@ header p {
   background: var(--white);
   text-align: center;
   box-shadow: 0 8px 20px var(--shadow-card);
+  animation: noi-len 0.5s ease backwards;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.goi:nth-child(2) {
+  animation-delay: 0.1s;
+}
+
+.goi:nth-child(3) {
+  animation-delay: 0.2s;
+}
+
+.goi:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 28px var(--shadow-card);
+}
+
+@keyframes noi-len {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .badge {
@@ -114,11 +141,21 @@ header p {
   font-weight: 700;
   text-align: center;
   text-decoration: none;
-  transition: background 0.25s ease;
+  transition: background 0.25s ease, transform 0.2s ease;
 }
 
 .btn:hover {
   background: var(--badge-bg);
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
 }
 
 .btn-primary {
@@ -130,12 +167,52 @@ header p {
   background: var(--primary-dark);
 }
 
+.btn-primary:focus-visible {
+  outline-color: var(--primary-dark);
+}
+
 .goi.hot {
   padding-top: 32px;
   padding-bottom: 32px;
   border: 2px solid var(--primary);
   transform: translateY(-10px);
   box-shadow: 0 20px 40px var(--shadow-featured);
+  animation-name: noi-len-noi-bat;
+}
+
+.goi.hot:hover {
+  transform: translateY(-14px);
+}
+
+@keyframes noi-len-noi-bat {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(-10px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .goi,
+  .btn {
+    animation: none;
+    transition: none;
+  }
+
+  .goi:hover,
+  .goi.hot:hover,
+  .btn:hover {
+    transform: none;
+  }
+
+  .goi.hot,
+  .goi.hot:hover {
+    transform: translateY(-10px);
+  }
 }
 
 @media (max-width: 900px) {
