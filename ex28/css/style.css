@@ -1,0 +1,101 @@
+:root {
+  --caption-bg: rgba(0, 0, 0, 0.5);
+  --control-shadow: 0 0.375rem 0.875rem rgba(15, 23, 42, 0.18);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 0.25s;
+  --motion-slow: 0.55s;
+}
+
+.container {
+  max-width: 900px;
+}
+
+#trinh .carousel-item img {
+  height: 360px;
+  object-fit: cover;
+}
+
+/* Tiêu đề trang */
+.page-title {
+  margin-bottom: 1.75rem;
+  letter-spacing: -0.01em;
+  animation: rise-in var(--motion-slow) var(--ease-out) backwards;
+}
+
+/* Bộ trình chiếu ảnh */
+#trinh {
+  animation: rise-in var(--motion-slow) var(--ease-out) 0.08s backwards;
+}
+
+.caption-box {
+  width: max-content;
+  max-width: calc(100% - 2rem);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.caption-box h5 {
+  font-weight: 600;
+}
+
+/* Màn hình hẹp: nâng hộp chú thích lên để không đè hàng điều khiển */
+@media (max-width: 575.98px) {
+  .caption-box {
+    margin-bottom: 4.25rem;
+    padding-inline: 1rem;
+  }
+}
+
+/* Nút điều hướng nổi trên ảnh */
+.carousel-overlay-controls .btn-icon {
+  box-shadow: var(--control-shadow);
+  transition: transform var(--motion-fast) var(--ease-out), background-color var(--motion-fast) ease;
+}
+
+.carousel-overlay-controls .btn-icon:hover {
+  transform: scale(1.06);
+}
+
+.carousel-overlay-controls .btn-icon:active {
+  transform: scale(0.96);
+}
+
+/* Thanh chuyển tab */
+.nav-pills {
+  animation: rise-in var(--motion-slow) var(--ease-out) 0.16s backwards;
+}
+
+.tab-content {
+  line-height: 1.65;
+  animation: rise-in var(--motion-slow) var(--ease-out) 0.24s backwards;
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-title,
+  #trinh,
+  .nav-pills,
+  .tab-content {
+    animation: none;
+  }
+
+  .carousel-overlay-controls .btn-icon {
+    transition: none;
+  }
+
+  .carousel-overlay-controls .btn-icon:hover,
+  .carousel-overlay-controls .btn-icon:active {
+    transform: none;
+  }
+}
