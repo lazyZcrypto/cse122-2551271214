@@ -1,0 +1,151 @@
+:root {
+  --nav-shadow: 0 0.25rem 1.25rem rgba(13, 110, 253, 0.28);
+  --card-shadow-hover: 0 1rem 2rem rgba(13, 110, 253, 0.18);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 0.25s;
+  --motion-slow: 0.55s;
+}
+
+.card-img-top {
+  height: 180px;
+  object-fit: cover;
+}
+
+/* Thanh điều hướng */
+.navbar {
+  box-shadow: var(--nav-shadow);
+}
+
+.navbar-brand {
+  letter-spacing: 0.01em;
+  border-radius: 0.25rem;
+  transition: opacity var(--motion-fast) ease;
+}
+
+.navbar-brand:hover {
+  opacity: 0.85;
+}
+
+.navbar-brand:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.navbar-toggler:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 2px;
+}
+
+.navbar-nav .nav-link {
+  position: relative;
+  font-weight: 500;
+}
+
+.navbar-nav .nav-link.active {
+  font-weight: 600;
+}
+
+/* Dấu gạch chân cho mục đang chọn khi menu đã trải ngang */
+@container (width >= 1024px) {
+  .navbar-nav .nav-link::after {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.125rem;
+    left: 0.75rem;
+    height: 2px;
+    content: "";
+    background-color: currentcolor;
+    border-radius: 2px;
+    opacity: 0;
+    transform: scaleX(0.4);
+    transition: opacity var(--motion-fast) ease, transform var(--motion-fast) var(--ease-out);
+  }
+
+  .navbar-nav .nav-link:hover::after {
+    opacity: 0.6;
+    transform: scaleX(1);
+  }
+
+  .navbar-nav .nav-link.active::after {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+/* Khối Hero */
+.hero-panel {
+  animation: rise-in var(--motion-slow) var(--ease-out) backwards;
+}
+
+/* Lưới thẻ điểm đến */
+.destinations .card {
+  overflow: hidden;
+  animation: rise-in var(--motion-slow) var(--ease-out) backwards;
+  transition: transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) ease;
+}
+
+.destinations > :nth-child(2) .card {
+  animation-delay: 0.08s;
+}
+
+.destinations > :nth-child(3) .card {
+  animation-delay: 0.16s;
+}
+
+.destinations .card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--card-shadow-hover);
+}
+
+.destinations .card-img-top {
+  transition: transform 0.45s var(--ease-out);
+}
+
+.destinations .card:hover .card-img-top {
+  transform: scale(1.06);
+}
+
+/* Menu trong drawer khi thanh điều hướng chưa đủ rộng */
+@container (width < 1024px) {
+  .drawer .navbar-nav {
+    width: 100%;
+  }
+
+  .drawer .nav-link {
+    justify-content: flex-start;
+    width: 100%;
+    padding: 0.625rem 0.75rem;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Tôn trọng thiết lập giảm chuyển động */
+@media (prefers-reduced-motion: reduce) {
+  .hero-panel,
+  .destinations .card {
+    animation: none;
+  }
+
+  .destinations .card,
+  .destinations .card-img-top,
+  .navbar-brand,
+  .navbar-nav .nav-link::after {
+    transition: none;
+  }
+
+  .destinations .card:hover,
+  .destinations .card:hover .card-img-top {
+    transform: none;
+  }
+}
