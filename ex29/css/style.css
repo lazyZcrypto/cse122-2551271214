@@ -1,0 +1,156 @@
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 0.2s;
+  --motion-slow: 0.55s;
+  --table-border: rgba(15, 23, 42, 0.1);
+  --active-shadow: 0 8px 18px -8px color-mix(in srgb, var(--bs-primary-base) 65%, transparent);
+  --badge-shadow: 0 8px 16px -8px color-mix(in srgb, var(--bs-primary-base) 70%, transparent);
+}
+
+.container {
+  max-width: 960px;
+}
+
+.grade-card {
+  overflow: hidden;
+  animation: card-in var(--motion-slow) var(--ease-out) backwards;
+}
+
+.grade-card h4 {
+  letter-spacing: -0.01em;
+}
+
+.grade-card > .card-body > .d-flex {
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.grade-card .badge-lg.theme-primary {
+  box-shadow: var(--badge-shadow);
+}
+
+.table-responsive {
+  border: 1px solid var(--table-border);
+  border-radius: var(--bs-radius-7);
+}
+
+.grade-card .table {
+  margin-bottom: 0;
+  font-size: 0.9375rem;
+}
+
+.grade-card .table > thead > tr > th {
+  padding-block: 0.75rem;
+  font-weight: 600;
+  white-space: nowrap;
+  letter-spacing: 0.01em;
+  border-block-end-width: 0;
+}
+
+.grade-card .table > tbody > tr > td {
+  padding-block: 0.625rem;
+  white-space: nowrap;
+}
+
+.grade-card .table > tbody > tr > td:nth-child(2),
+.grade-card .table > tbody > tr > td:nth-child(5) {
+  font-variant-numeric: tabular-nums;
+}
+
+.grade-card .table > tbody > tr > td:nth-child(3) {
+  font-weight: 500;
+}
+
+.grade-card .table-hover > tbody > tr > * {
+  transition: box-shadow var(--motion-fast) ease;
+}
+
+.grade-card .table > tbody > tr > td:last-child {
+  width: 1%;
+}
+
+.grade-card .table > tbody .badge {
+  min-width: 4.25rem;
+  padding-block: 0.3125rem;
+  border-radius: 999px;
+}
+
+.grade-card .table-responsive {
+  animation: rise-in var(--motion-slow) var(--ease-out) 0.08s backwards;
+}
+
+.grade-card tbody tr {
+  animation: row-in 0.4s var(--ease-out) backwards;
+}
+
+.grade-card tbody tr:nth-child(1) { animation-delay: 0.14s; }
+.grade-card tbody tr:nth-child(2) { animation-delay: 0.19s; }
+.grade-card tbody tr:nth-child(3) { animation-delay: 0.24s; }
+.grade-card tbody tr:nth-child(4) { animation-delay: 0.29s; }
+.grade-card tbody tr:nth-child(5) { animation-delay: 0.34s; }
+
+.grade-card .pagination {
+  animation: rise-in var(--motion-slow) var(--ease-out) 0.2s backwards;
+}
+
+.pagination .page-link {
+  min-width: 2.375rem;
+}
+
+.pagination .page-item:not(.disabled):not(.active) .page-link:hover {
+  color: var(--bs-primary-base);
+}
+
+.pagination .page-item.active .page-link {
+  box-shadow: var(--active-shadow);
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1rem) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes row-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 575.98px) {
+  .grade-card .card-body {
+    padding: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grade-card,
+  .grade-card .table-responsive,
+  .grade-card tbody tr,
+  .grade-card .pagination {
+    animation: none;
+  }
+
+  .grade-card .table-hover > tbody > tr > * {
+    transition: none;
+  }
+}
