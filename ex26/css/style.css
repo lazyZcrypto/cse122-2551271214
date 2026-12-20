@@ -1,0 +1,84 @@
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 0.25s;
+  --motion-slow: 0.5s;
+}
+
+.club-card {
+  max-width: 720px;
+}
+
+/* Hiệu ứng xuất hiện của thẻ biểu mẫu */
+.club-card {
+  overflow: hidden;
+  animation: card-in var(--motion-slow) var(--ease-out) backwards;
+}
+
+/* Nhãn radio / checkbox rõ ràng, dễ bấm */
+.form-field > label:not(.form-label) {
+  padding-top: 0.125rem;
+  line-height: 1.4;
+  cursor: pointer;
+}
+
+/* Nút bấm nhô nhẹ khi rê chuột */
+.btn-solid {
+  transition: color var(--motion-fast) ease, background-color var(--motion-fast) ease,
+    transform var(--motion-fast) var(--ease-out), box-shadow var(--motion-fast) ease;
+}
+
+.btn-solid:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 0.375rem 0.875rem rgba(15, 23, 42, 0.16);
+}
+
+.btn-solid:active {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+/* Hộp thông báo kết quả trượt lên khi hiện */
+#ketQua:not(.d-none) {
+  animation: alert-in 0.4s var(--ease-out) backwards;
+}
+
+@keyframes card-in {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem) scale(0.985);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes alert-in {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .club-card,
+  #ketQua:not(.d-none) {
+    animation: none;
+  }
+
+  .btn-solid {
+    transition: none;
+  }
+
+  .btn-solid:hover,
+  .btn-solid:active {
+    transform: none;
+    box-shadow: none;
+  }
+}
