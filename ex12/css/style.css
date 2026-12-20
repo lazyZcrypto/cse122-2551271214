@@ -29,6 +29,19 @@ body {
   background: var(--nen-khung);
   border-radius: 10px;
   box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+  animation: hien-khung 0.45s ease backwards;
+}
+
+@keyframes hien-khung {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .tieu-de {
@@ -50,6 +63,27 @@ body {
   background: #FFFFFF;
   text-align: center;
   font-family: Arial, Helvetica, sans-serif;
+}
+
+.to-lich.cap-nhat {
+  animation: nhay-lich 0.45s ease;
+}
+
+@keyframes nhay-lich {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(21, 101, 192, 0.35);
+  }
+
+  45% {
+    transform: scale(1.02);
+    box-shadow: 0 0 0 4px rgba(21, 101, 192, 0.16);
+  }
+
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(21, 101, 192, 0);
+  }
 }
 
 .nam {
@@ -140,11 +174,40 @@ body {
   font-size: 16px;
   line-height: 1.15;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.15s ease, box-shadow 0.2s ease;
 }
 
 .nut-in:hover {
   background: var(--xam-nut-dam);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 10px rgba(71, 85, 105, 0.3);
+}
+
+.nut-in:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+.nut-in:focus-visible {
+  outline: 3px solid rgba(21, 101, 192, 0.55);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .khung-bai,
+  .to-lich.cap-nhat {
+    animation: none;
+  }
+
+  .nut-in {
+    transition: background-color 0.2s;
+  }
+
+  .nut-in:hover,
+  .nut-in:active {
+    transform: none;
+    box-shadow: none;
+  }
 }
 
 @media (max-width: 480px) {

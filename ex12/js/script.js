@@ -1,15 +1,24 @@
 const formLich = document.getElementById('form-lich');
-const oNgay = document.getElementById('ngay-nhap');
-const oThang = document.getElementById('thang-nhap');
-const oNam = document.getElementById('nam-nhap');
 
 const elNam = document.getElementById('nam');
 const elThang = document.getElementById('thang');
 const elNgay = document.getElementById('ngay');
 const elThu = document.getElementById('thu');
 const elChao = document.getElementById('loi-chao');
+const elToLich = document.getElementById('ket-qua');
 
 const dinhDangThu = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' });
+
+function docSo(id) {
+  const giaTri = document.getElementById(id).value.trim();
+  return giaTri === '' ? NaN : Number(giaTri);
+}
+
+function nhayLich() {
+  elToLich.classList.remove('cap-nhat');
+  void elToLich.offsetWidth;
+  elToLich.classList.add('cap-nhat');
+}
 
 function capNhatLoiChao() {
   const gio = new Date().getHours();
@@ -23,6 +32,10 @@ function capNhatLoiChao() {
 }
 
 function inLich(ngay, thang, nam) {
+  if (!Number.isInteger(ngay) || !Number.isInteger(thang) || !Number.isInteger(nam)) {
+    return false;
+  }
+
   const ngayDate = new Date(nam, thang - 1, ngay);
   const hopLe =
     ngayDate.getFullYear() === nam &&
@@ -45,19 +58,28 @@ function inLich(ngay, thang, nam) {
 formLich.addEventListener('submit', function (event) {
   event.preventDefault();
 
-  const ngay = parseInt(oNgay.value, 10);
-  const thang = parseInt(oThang.value, 10);
-  const nam = parseInt(oNam.value, 10);
+  const ngay = docSo('ngay-nhap');
+  const thang = docSo('thang-nhap');
+  const nam = docSo('nam-nhap');
 
-  const namHopLe = nam >= 1900 && nam <= 2100;
-  if (!namHopLe || !(thang >= 1 && thang <= 12) || !(ngay >= 1 && ngay <= 31)) {
+  const hopLe =
+    Number.isInteger(ngay) &&
+    Number.isInteger(thang) &&
+    Number.isInteger(nam) &&
+    nam >= 1900 && nam <= 2100 &&
+    thang >= 1 && thang <= 12 &&
+    ngay >= 1 && ngay <= 31;
+  if (!hopLe) {
     alert('Vui lòng nhập Ngày (1–31), Tháng (1–12), Năm (1900–2100) hợp lệ.');
     return;
   }
 
   if (!inLich(ngay, thang, nam)) {
     alert('Ngày ' + ngay + '/' + thang + '/' + nam + ' không tồn tại trong lịch.');
+    return;
   }
+
+  nhayLich();
 });
 
 capNhatLoiChao();

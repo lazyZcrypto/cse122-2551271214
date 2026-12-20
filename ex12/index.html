@@ -10,16 +10,16 @@
   <main class="khung-bai">
     <h1 class="tieu-de">Lịch tờ theo Ngày – Tháng – Năm</h1>
 
-    <div class="to-lich" id="ket-qua">
+    <div class="to-lich" id="ket-qua" aria-live="polite" aria-atomic="true">
       <div class="nam" id="nam">2026</div>
       <div class="thang" id="thang">Tháng 12</div>
       <div class="ngay" id="ngay">24</div>
       <div class="thu" id="thu">Thứ Năm</div>
     </div>
 
-    <p class="chao" id="loi-chao">Chào buổi sáng!</p>
+    <p class="chao" id="loi-chao" aria-live="polite">Chào buổi sáng!</p>
 
-    <form id="form-lich">
+    <form id="form-lich" novalidate>
       <div class="o-nhap">
         <label for="ngay-nhap">Ngày</label>
         <input type="number" id="ngay-nhap" name="ngay" min="1" max="31" value="24" required>
