@@ -196,6 +196,7 @@ function tinhGiaTri(expr) {
 }
 
 function capNhatManHinh(chayXemTruoc) {
+  elKetQua.classList.remove('loi');
   elPhepTinh.textContent = dinhDangBieuThuc(bieuThuc);
   if (!bieuThuc) {
     elKetQua.textContent = '0';
@@ -230,6 +231,7 @@ function bamPhim(phim) {
   if (phim === 'clear') {
     bieuThuc = '';
     vuaTinh = false;
+    elKetQua.classList.remove('loi');
     elPhepTinh.textContent = '';
     elKetQua.textContent = '0';
     return;
@@ -243,12 +245,14 @@ function bamPhim(phim) {
       const ketQua = tinhGiaTri(bieuThuc);
       const ketQuaText = dinhDangKetQua(ketQua);
       elPhepTinh.textContent = dinhDangBieuThuc(bieuThuc) + ' =';
+      elKetQua.classList.remove('loi');
       elKetQua.textContent = ketQuaText;
       bieuThuc = ketQuaText;
       vuaTinh = true;
     } catch (loi) {
       elPhepTinh.textContent = dinhDangBieuThuc(bieuThuc) + ' =';
       elKetQua.textContent = 'Lỗi';
+      elKetQua.classList.add('loi');
       bieuThuc = '';
       vuaTinh = false;
     }
@@ -357,6 +361,9 @@ banPhim.addEventListener('click', function (event) {
 });
 
 document.addEventListener('keydown', function (event) {
+  if (event.ctrlKey || event.metaKey || event.altKey) {
+    return;
+  }
   const phim = event.key;
   if (/^[0-9.]$/.test(phim)) {
     bamPhim(phim);
