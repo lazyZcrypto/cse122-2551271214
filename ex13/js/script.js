@@ -5,6 +5,7 @@ const elPhutDonVi = document.getElementById('phut-don-vi');
 const elGiayChuc = document.getElementById('giay-chuc');
 const elGiayDonVi = document.getElementById('giay-don-vi');
 const elLoiChao = document.getElementById('loi-chao');
+const elDongHo = document.getElementById('dong-ho');
 
 function duongDanSo(n) {
   return 'images/' + (n < 10 ? '0' + n : String(n)) + '.gif';
@@ -29,10 +30,18 @@ function layLoiChao(gio) {
 
 function capNhat() {
   const bayGio = new Date();
-  datHaiSo(bayGio.getHours(), elGioChuc, elGioDonVi);
-  datHaiSo(bayGio.getMinutes(), elPhutChuc, elPhutDonVi);
-  datHaiSo(bayGio.getSeconds(), elGiayChuc, elGiayDonVi);
-  elLoiChao.textContent = layLoiChao(bayGio.getHours());
+  const gio = bayGio.getHours();
+  const phut = bayGio.getMinutes();
+  const giay = bayGio.getSeconds();
+  datHaiSo(gio, elGioChuc, elGioDonVi);
+  datHaiSo(phut, elPhutChuc, elPhutDonVi);
+  datHaiSo(giay, elGiayChuc, elGiayDonVi);
+  elLoiChao.textContent = layLoiChao(gio);
+  elDongHo.setAttribute(
+    'aria-label',
+    'Đồng hồ điện tử ' + String(gio).padStart(2, '0') + ' giờ ' +
+      String(phut).padStart(2, '0') + ' phút ' + String(giay).padStart(2, '0') + ' giây'
+  );
 }
 
 capNhat();
