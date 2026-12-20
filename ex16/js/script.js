@@ -19,7 +19,9 @@ function taoDongViec(viec, viTri) {
   const oKiem = document.createElement('span');
   oKiem.className = 'o-kiem';
   oKiem.setAttribute('role', 'checkbox');
+  oKiem.setAttribute('tabindex', '0');
   oKiem.setAttribute('aria-checked', viec.xong ? 'true' : 'false');
+  oKiem.setAttribute('aria-label', 'Đánh dấu hoàn thành: ' + viec.ten);
 
   const tenViec = document.createElement('span');
   tenViec.className = 'ten-viec';
@@ -29,6 +31,7 @@ function taoDongViec(viec, viTri) {
   nutXoa.type = 'button';
   nutXoa.className = 'nut-xoa';
   nutXoa.textContent = 'Xoá';
+  nutXoa.setAttribute('aria-label', 'Xoá việc: ' + viec.ten);
 
   li.appendChild(oKiem);
   li.appendChild(tenViec);
@@ -85,6 +88,17 @@ danhSachEl.addEventListener('click', function (event) {
     const viTri = parseInt(li.dataset.viTri, 10);
     danhSachViec[viTri].xong = !danhSachViec[viTri].xong;
     veDanhSach();
+  }
+});
+
+danhSachEl.addEventListener('keydown', function (event) {
+  const oKiem = event.target.closest('.o-kiem');
+  if (!oKiem) {
+    return;
+  }
+  if (event.key === ' ' || event.key === 'Enter') {
+    event.preventDefault();
+    oKiem.click();
   }
 });
 

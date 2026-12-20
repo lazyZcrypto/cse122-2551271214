@@ -39,6 +39,19 @@ body {
   background: var(--trang);
   border-radius: 12px;
   box-shadow: 0 14px 34px rgba(0, 0, 0, 0.1);
+  animation: hien-ung-dung 0.4s ease backwards;
+}
+
+@keyframes hien-ung-dung {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 header {
@@ -95,11 +108,21 @@ header p {
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.15s ease;
 }
 
 .thanh-nhap button:hover {
   background: var(--tim-dam);
+  transform: translateY(-1px);
+}
+
+.thanh-nhap button:active {
+  transform: translateY(1px);
+}
+
+.thanh-nhap button:focus-visible {
+  outline: 3px solid rgba(109, 40, 217, 0.45);
+  outline-offset: 2px;
 }
 
 .danh-sach {
@@ -137,7 +160,12 @@ header p {
   font-weight: 700;
   line-height: 1;
   color: var(--trang);
-  transition: background-color 0.2s, border-color 0.2s;
+  transition: background-color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.o-kiem:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(109, 40, 217, 0.35);
 }
 
 li.done .o-kiem {
@@ -175,11 +203,20 @@ li.done .ten-viec {
   font-size: 13px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s;
+  transition: background-color 0.2s, transform 0.15s ease;
 }
 
 .nut-xoa:hover {
   background: #fbcaca;
+}
+
+.nut-xoa:active {
+  transform: translateY(1px);
+}
+
+.nut-xoa:focus-visible {
+  outline: 3px solid rgba(185, 28, 28, 0.4);
+  outline-offset: 2px;
 }
 
 .chan-trang {
@@ -197,6 +234,14 @@ li.done .ten-viec {
   text-align: center;
 }
 
+.danh-sach li.trong {
+  cursor: default;
+}
+
+.danh-sach li.trong:hover {
+  background: transparent;
+}
+
 @media (max-width: 480px) {
   body {
     padding: 20px 12px;
@@ -212,5 +257,22 @@ li.done .ten-viec {
 
   .thanh-nhap button {
     padding: 10px 14px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ung-dung {
+    animation: none;
+  }
+
+  .thanh-nhap button,
+  .nut-xoa {
+    transition: background-color 0.2s;
+  }
+
+  .thanh-nhap button:hover,
+  .thanh-nhap button:active,
+  .nut-xoa:active {
+    transform: none;
   }
 }
