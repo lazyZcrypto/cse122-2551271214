@@ -39,9 +39,11 @@ const KY_QUAN = [
 
 const luoiKyQuan = document.getElementById('luoi-ky-quan');
 
-function taoTheKyQuan(kyQuan) {
+function taoTheKyQuan(kyQuan, viTri) {
   const the = document.createElement('article');
   the.className = 'the';
+  the.setAttribute('role', 'listitem');
+  the.style.setProperty('--do-tre', viTri * 70 + 'ms');
 
   const anh = document.createElement('img');
   anh.src = kyQuan.anh;
@@ -61,6 +63,6 @@ function taoTheKyQuan(kyQuan) {
   return the;
 }
 
-KY_QUAN.forEach(function (kyQuan) {
-  luoiKyQuan.appendChild(taoTheKyQuan(kyQuan));
+KY_QUAN.forEach(function (kyQuan, viTri) {
+  luoiKyQuan.appendChild(taoTheKyQuan(kyQuan, viTri));
 });

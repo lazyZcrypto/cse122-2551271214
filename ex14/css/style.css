@@ -24,6 +24,19 @@ body {
   margin: 0 auto;
   background: #FFFFFF;
   box-shadow: 0 10px 28px rgba(27, 94, 32, 0.1);
+  animation: hien-trang 0.45s ease backwards;
+}
+
+@keyframes hien-trang {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 header {
@@ -62,6 +75,26 @@ header h1 {
   background: #FFFFFF;
   border: 1px solid var(--vien-the);
   border-radius: 8px;
+  animation: hien-the 0.45s ease backwards;
+  animation-delay: var(--do-tre, 0ms);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.the:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 22px rgba(27, 94, 32, 0.16);
+}
+
+@keyframes hien-the {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .the img {
@@ -71,6 +104,11 @@ header h1 {
   object-fit: cover;
   object-position: left center;
   border-bottom: 3px solid var(--xanh-la);
+  transition: transform 0.35s ease;
+}
+
+.the:hover img {
+  transform: scale(1.05);
 }
 
 .the h2 {
@@ -104,5 +142,22 @@ header h1 {
 
   .luoi-ky-quan {
     grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .trang,
+  .the {
+    animation: none;
+  }
+
+  .the,
+  .the img {
+    transition: none;
+  }
+
+  .the:hover,
+  .the:hover img {
+    transform: none;
   }
 }
