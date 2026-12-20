@@ -1,8 +1,8 @@
-# Bài tập Lập trình Web – CSE122 (Bài 12 → 24)
+# Bài tập Lập trình Web – CSE122 (Bài 12 → 30)
 
 ## Giới thiệu
 
-Kho bài làm môn **CSE122 – Lập trình Web**, gồm 13 bài tập HTML/CSS/JavaScript liên tiếp từ bài 12 đến bài 24. Mỗi bài nằm trong một thư mục riêng `exNN`, phần HTML, CSS và JavaScript (nếu đề yêu cầu) được tách thành các tệp độc lập, không dùng thư viện hay framework bên ngoài.
+Kho bài làm môn **CSE122 – Lập trình Web**, gồm 19 bài tập liên tiếp từ bài 12 đến bài 30. Mỗi bài nằm trong một thư mục riêng `exNN`, phần HTML, CSS và JavaScript (nếu đề yêu cầu) được tách thành các tệp độc lập. Các bài 12 → 24 và 26 viết bằng HTML/CSS/JS thuần; các bài 25 → 30 dùng **Bootstrap 6.0.0-alpha.2** nạp qua CDN.
 
 ## Tác giả
 
@@ -19,7 +19,7 @@ Kho bài làm môn **CSE122 – Lập trình Web**, gồm 13 bài tập HTML/CSS
    ```bash
    git clone https://github.com/lazyZcrypto/cse122-2551271214.git
    ```
-2. Môi trường: chỉ cần trình duyệt hiện đại (Chrome, Edge, Firefox, Safari). Không cần cài Node.js, không cần `npm install`, không dùng Bootstrap hay thư viện ngoài.
+2. Môi trường: chỉ cần trình duyệt hiện đại (Chrome, Edge, Firefox, Safari). Không cần cài Node.js, không cần `npm install`, không dùng Bundler. Các bài 25 → 30 nạp Bootstrap 6.0.0-alpha.2 từ jsDelivr CDN nên cần kết nối Internet khi mở.
 3. (Tuỳ chọn) Cài tiện ích **Live Server** trong VS Code nếu muốn trang tự tải lại khi sửa code.
 
 ## Cấu trúc thư mục
@@ -39,13 +39,19 @@ cse122-2551271214/
 ├── ex22/                 # Bài 22 – Chuyển giao diện Tối / Sáng (có thêm js/script.js)
 ├── ex23/                 # Bài 23 – Thư viện ảnh hover zoom
 ├── ex24/                 # Bài 24 – Bảng giá khoá học
+├── ex25/                 # Bài 25 – CSE.TLU Travel: navbar drawer + lưới 12 cột (Bootstrap 6, images/*.jpg)
+├── ex26/                 # Bài 26 – Form đăng ký CLB Lập trình Web (Bootstrap 6, js/script.js)
+├── ex27/                 # Bài 27 – Danh lam thắng cảnh: card, dialog, accordion (Bootstrap 6, images/*.jpg, script module nội tuyến)
+├── ex28/                 # Bài 28 – Carousel overlay & nav-pills tabs (Bootstrap 6, images/*.jpg)
+├── ex29/                 # Bài 29 – Bảng kết quả học tập & phân trang (Bootstrap 6, script module nội tuyến)
+├── ex30/                 # Bài 30 – Admin Dashboard: sidebar, thẻ chỉ số, progress, list-group (Bootstrap 6)
 ├── docs/
 │   └── preview.png       # Ảnh chụp giao diện tổng hợp
 ├── README.md
 └── .gitignore
 ```
 
-Mỗi thư mục `exNN` luôn có `index.html` và `css/style.css`. Các bài 12 → 17 (và bài 22) có thêm `js/script.js` được nhúng trước thẻ đóng `</body>`; các bài 12, 13, 14 có thêm thư mục `images/` riêng.
+Mỗi thư mục `exNN` luôn có `index.html` và `css/style.css`. Các bài 12 → 17, 22 và 26 có thêm `js/script.js` được nhúng trước thẻ đóng `</body>`; các bài 12, 13, 14, 25, 27, 28 có thư mục `images/` riêng. Các bài 25 → 30 nạp Bootstrap 6.0.0-alpha.2 từ CDN (CSS trong `<head>`, bundle JS dạng `<script type="module">` trước `</body>`); bài 27 và 29 có thêm đoạn `<script type="module">` nội tuyến theo yêu cầu đề.
 
 ## Danh sách bài và kỹ thuật chính
 
@@ -64,12 +70,18 @@ Mỗi thư mục `exNN` luôn có `index.html` và `css/style.css`. Các bài 12
 | 22 | Chế độ Tối / Sáng | CSS Variables trong `:root`, ghi đè bằng `.toi`, JavaScript bật/tắt |
 | 23 | Thư viện ảnh – hiệu ứng hover | CSS Grid responsive, `transform: scale` khi hover, lớp phủ gradient |
 | 24 | Bảng giá khoá học | Grid 3 gói, làm nổi bật gói phổ biến, media query 1 cột |
+| 25 | CSE.TLU Travel – khám phá Việt Nam | Bootstrap 6: `navbar lg:navbar-expand`, `drawer drawer-end` trên `<dialog>`, `md:col-4`, `card` + `btn-outline theme-primary` |
+| 26 | Form đăng ký CLB Lập trình Web | Bootstrap 6: `form-control`, `radio`/`check`, `data-bs-validate`, `alert theme-success`; JS kiểm tra và hiển thị kết quả |
+| 27 | Danh lam thắng cảnh | Bootstrap 6: `card` 3 cột, `dialog` + sự kiện `show.bs.dialog` đổ dữ liệu `data-*`, `accordion` trên `<details name="ac">` |
+| 28 | Khám phá điểm đến – Carousel & Tabs | Bootstrap 6: `carousel carousel-overlay` tự chạy, `carousel-indicators`, `nav-pills` + `data-bs-toggle="tab"` |
+| 29 | Bảng kết quả học tập & Phân trang | Bootstrap 6: `table-responsive`, `table-striped table-hover align-middle`, `thead data-bs-theme="dark"`, `badge theme-*`, `pagination` + module chuyển `.active` |
+| 30 | Admin Dashboard CSE.TLU | Bootstrap 6: `container-fluid` + `row g-0 min-vh-100`, `sidebar bg-inverse`, `md:col-3`, `progress` (`--bs-progress-height: 6px`), `list-group-flush` |
 
 ## Cách chạy
 
 1. Mở trực tiếp tệp `exNN/index.html` bằng trình duyệt (Chrome, Edge, Firefox…).
 2. Hoặc mở thư mục bằng VS Code, chuột phải vào `index.html` → **Open with Live Server**.
-3. Không cần cài đặt thêm thư viện: toàn bộ bài làm là HTML/CSS/JS thuần, chạy offline.
+3. Không cần cài đặt thêm thư viện: các bài 12 → 24, 26 chạy hoàn toàn offline; các bài 25 → 30 cần Internet để tải Bootstrap 6 từ CDN.
 
 ## Code snippet
 
@@ -135,6 +147,57 @@ function hienThiKetQua(oNhap, oThongBao, ketQua) {
 }
 ```
 
+**HTML – nạp Bootstrap 6 từ CDN, JS ở dạng module ES** (`ex29/index.html`):
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet" href="css/style.css">
+...
+<script type="module" src="https://cdn.jsdelivr.net/npm/bootstrap@6.0.0-alpha.2/dist/js/bootstrap.bundle.min.js"></script>
+```
+
+**CSS – biến `:root` và ghi đè Bootstrap 6 không cần `!important`** (`ex30/css/style.css`):
+
+```css
+:root {
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --motion-fast: 0.2s;
+  --card-shadow-hover: 0 16px 30px -18px rgba(15, 23, 42, 0.28);
+}
+
+.sidebar {
+  width: 230px;
+}
+
+.progress {
+  --bs-progress-height: 6px;
+}
+
+/* Bootstrap 6 nằm trong @layer nên quy tắc không layer luôn thắng tiện ích */
+.stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--card-shadow-hover);
+}
+```
+
+**JavaScript – chuyển trang phân trang bằng module ES** (`ex29/index.html`):
+
+```js
+const pagination = document.querySelector('.pagination');
+
+pagination.addEventListener('click', (event) => {
+  const link = event.target.closest('a.page-link');
+  if (!link) return;
+  event.preventDefault();
+  if (!/^\d+$/.test(link.textContent.trim())) return;
+
+  pagination.querySelectorAll('.page-item').forEach((item) => item.classList.remove('active'));
+  pagination.querySelectorAll('.page-link[aria-current]').forEach((item) => item.removeAttribute('aria-current'));
+  link.closest('.page-item').classList.add('active');
+  link.setAttribute('aria-current', 'page');
+});
+```
+
 ## Ảnh chụp giao diện
 
 ![Demo](docs/preview.png)
@@ -153,3 +216,7 @@ function hienThiKetQua(oNhap, oThongBao, ketQua) {
 - Các liên kết `href="#"` trong menu, banner quảng cáo và nút bảng giá là liên kết minh hoạ theo yêu cầu bài tập, không có trang đích thực tế; các nút gói trong bài 24 có thêm `aria-label` mô tả hành động để trình đọc màn hình đọc rõ.
 - Khả năng tiếp cận (accessibility): nút biểu tượng của máy tính bỏ túi và liên kết hành động đều có `aria-label`; vùng cập nhật động (lịch, đồng hồ, danh sách việc, kết quả máy tính, thông báo biểu mẫu) dùng `aria-live="polite"`; ô nhập của bài 17 có `aria-describedby` trỏ tới dòng thông báo và cập nhật `aria-invalid`; ô đánh dấu việc trong bài 16 thao tác được bằng bàn phím (Tab + Space/Enter); các nút có trạng thái `:focus-visible` rõ ràng.
 - Hiệu ứng chuyển động: thẻ gói bài 24 và các khối giao diện bài 12 → 17 có animation xuất hiện nhẹ, hover nhấc lên/đổi màu; tất cả được tắt tự động khi người dùng bật `prefers-reduced-motion`.
+- Các bài 25 → 30 dùng đúng cú pháp Bootstrap 6.0.0-alpha.2: `thead data-bs-theme="dark"` thay `.table-dark`, `theme-*` thay `text-bg-*`/`btn-primary`, `bg-1`/`bg-inverse`/`fg-*` thay `bg-dark`/`text-white`, thang khoảng cách 0–12 (`p-7`, `mb-7`, `g-7`), lưới `md:col-3`, `md:col-4`, `sm:col-6`, `lg:col-4`; không còn lớp nào của Bootstrap 5.
+- CSS riêng của bài 25 → 30 khai báo biến trong `:root`, có animation xuất hiện (stagger bằng `animation-delay`, dùng `backwards` để hover không bị khoá), hover nhấc thẻ/đổi màu và tắt toàn bộ khi `prefers-reduced-motion: reduce`.
+- Khả năng tiếp cận cho bài 25 → 30: menu drawer và hộp thoại dùng `<dialog>`, điều hướng có `aria-label`/`aria-current`, nút chỉ có biểu tượng có `visually-hidden`, thanh tiến độ có `role="progressbar"` + `aria-valuenow`, bảng có `caption.visually-hidden`, liên kết phân trang có `aria-label="Trang N"`.
+- Bài 29 dùng `.table-responsive` nên ở màn hình 375px bảng xuất hiện thanh cuộn ngang; bài 25 và 30 tự chuyển bố cục gọn trên màn hình nhỏ (drawer cho menu, sidebar xếp lên trên).
