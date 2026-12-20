@@ -14,30 +14,30 @@
 
       <div class="truong">
         <label for="ho-ten">Họ và tên</label>
-        <input type="text" id="ho-ten" name="hoTen" autocomplete="name" placeholder="Nguyễn Văn An">
-        <div class="tb" id="tb-ho-ten" aria-live="polite"></div>
+        <input type="text" id="ho-ten" name="hoTen" autocomplete="name" placeholder="Nguyễn Văn An" required aria-describedby="tb-ho-ten">
+        <div class="tb" id="tb-ho-ten" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <div class="truong">
         <label for="email">Email</label>
-        <input type="email" id="email" name="email" autocomplete="email" placeholder="an.nv@tlu.edu.vn">
-        <div class="tb" id="tb-email" aria-live="polite"></div>
+        <input type="email" id="email" name="email" autocomplete="email" placeholder="an.nv@tlu.edu.vn" required aria-describedby="tb-email">
+        <div class="tb" id="tb-email" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <div class="truong">
         <label for="mat-khau">Mật khẩu</label>
-        <input type="password" id="mat-khau" name="matKhau" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự">
-        <div class="tb" id="tb-mat-khau" aria-live="polite"></div>
+        <input type="password" id="mat-khau" name="matKhau" autocomplete="new-password" placeholder="Tối thiểu 6 ký tự" required aria-describedby="tb-mat-khau">
+        <div class="tb" id="tb-mat-khau" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <div class="truong">
         <label for="xac-nhan">Xác nhận mật khẩu</label>
-        <input type="password" id="xac-nhan" name="xacNhan" autocomplete="new-password" placeholder="Nhập lại mật khẩu">
-        <div class="tb" id="tb-xac-nhan" aria-live="polite"></div>
+        <input type="password" id="xac-nhan" name="xacNhan" autocomplete="new-password" placeholder="Nhập lại mật khẩu" required aria-describedby="tb-xac-nhan">
+        <div class="tb" id="tb-xac-nhan" aria-live="polite" aria-atomic="true"></div>
       </div>
 
       <button type="submit">Đăng ký</button>
-      <p class="thong-bao" id="thong-bao" hidden></p>
+      <p class="thong-bao" id="thong-bao" role="status" aria-live="polite" hidden></p>
     </form>
   </main>
 

@@ -68,6 +68,7 @@ function kiemTraXacNhan() {
 function hienThiKetQua(oNhap, oThongBao, ketQua) {
   oNhap.classList.toggle('loi', !ketQua.hopLe);
   oNhap.classList.toggle('ok', ketQua.hopLe);
+  oNhap.setAttribute('aria-invalid', ketQua.hopLe ? 'false' : 'true');
   oThongBao.classList.toggle('loi', !ketQua.hopLe);
   oThongBao.classList.toggle('ok', ketQua.hopLe);
   oThongBao.textContent = (ketQua.hopLe ? '✓ ' : '✗ ') + ketQua.thongDiep;
