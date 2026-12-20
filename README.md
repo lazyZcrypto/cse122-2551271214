@@ -13,6 +13,15 @@ Kho bài làm môn **CSE122 – Lập trình Web**, gồm 13 bài tập HTML/CSS
 | Lớp | 67ANM1 |
 | Môn học | CSE122 – Lập trình Web |
 
+## Installation
+
+1. Tải mã nguồn: bấm **Code → Download ZIP** trên GitHub rồi giải nén, hoặc chạy lệnh:
+   ```bash
+   git clone https://github.com/lazyZcrypto/cse122-2551271214.git
+   ```
+2. Môi trường: chỉ cần trình duyệt hiện đại (Chrome, Edge, Firefox, Safari). Không cần cài Node.js, không cần `npm install`, không dùng Bootstrap hay thư viện ngoài.
+3. (Tuỳ chọn) Cài tiện ích **Live Server** trong VS Code nếu muốn trang tự tải lại khi sửa code.
+
 ## Cấu trúc thư mục
 
 ```
@@ -62,6 +71,70 @@ Mỗi thư mục `exNN` luôn có `index.html` và `css/style.css`. Các bài 12
 2. Hoặc mở thư mục bằng VS Code, chuột phải vào `index.html` → **Open with Live Server**.
 3. Không cần cài đặt thêm thư viện: toàn bộ bài làm là HTML/CSS/JS thuần, chạy offline.
 
+## Code snippet
+
+Một số đoạn mã tiêu biểu (trích từ bài làm):
+
+**CSS – biến `:root`, Grid 3 cột và làm nổi bật gói Pro** (`ex24/css/style.css`):
+
+```css
+:root {
+  --primary: #4f46e5;
+  --shadow-featured: rgba(79, 70, 229, 0.22);
+}
+
+.pricing {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.goi.hot {
+  border: 2px solid var(--primary);
+  transform: translateY(-10px);
+  box-shadow: 0 20px 40px var(--shadow-featured);
+}
+```
+
+**JavaScript – tạo ngày và in thứ tiếng Việt** (`ex12/js/script.js`):
+
+```js
+const dinhDangThu = new Intl.DateTimeFormat('vi-VN', { weekday: 'long' });
+
+function inLich(ngay, thang, nam) {
+  const ngayDate = new Date(nam, thang - 1, ngay);
+  const thu = dinhDangThu.format(ngayDate);
+  document.getElementById('thu').textContent = thu.charAt(0).toUpperCase() + thu.slice(1);
+}
+```
+
+**JavaScript – đồng hồ số cập nhật mỗi giây** (`ex13/js/script.js`):
+
+```js
+function duongDanSo(n) {
+  return 'images/' + (n < 10 ? '0' + n : String(n)) + '.gif';
+}
+
+function datHaiSo(so, elChuc, elDonVi) {
+  elChuc.src = duongDanSo(Math.floor(so / 10));
+  elDonVi.src = duongDanSo(so % 10);
+}
+
+capNhat();
+setInterval(capNhat, 1000);
+```
+
+**JavaScript – phản hồi hợp lệ / lỗi trên biểu mẫu** (`ex17/js/script.js`):
+
+```js
+function hienThiKetQua(oNhap, oThongBao, ketQua) {
+  oNhap.classList.toggle('loi', !ketQua.hopLe);
+  oNhap.classList.toggle('ok', ketQua.hopLe);
+  oNhap.setAttribute('aria-invalid', ketQua.hopLe ? 'false' : 'true');
+  oThongBao.textContent = (ketQua.hopLe ? '✓ ' : '✗ ') + ketQua.thongDiep;
+}
+```
+
 ## Ảnh chụp giao diện
 
 ![Demo](docs/preview.png)
@@ -77,4 +150,6 @@ Mỗi thư mục `exNN` luôn có `index.html` và `css/style.css`. Các bài 12
 - Ảnh minh hoạ luôn được đặt `height: auto` (kèm `max-width` khi cần) để giữ đúng tỉ lệ gốc, không bị kéo dài hay đẩy nội dung xuống.
 - Cả 13 bài đều có media query cho màn hình nhỏ (điện thoại) và bố cục chuyển về một cột khi cần.
 - Nội dung các bài 18, 19, 22, 24 được giới hạn bề rộng và canh giữa để dòng chữ, thẻ giá không bị kéo dài trên màn hình lớn; bài 21 giữ dạng cổng thông tin toàn màn hình theo đề.
-- Các liên kết `href="#"` trong menu, banner quảng cáo và nút bảng giá là liên kết minh hoạ theo yêu cầu bài tập, không có trang đích thực tế.
+- Các liên kết `href="#"` trong menu, banner quảng cáo và nút bảng giá là liên kết minh hoạ theo yêu cầu bài tập, không có trang đích thực tế; các nút gói trong bài 24 có thêm `aria-label` mô tả hành động để trình đọc màn hình đọc rõ.
+- Khả năng tiếp cận (accessibility): nút biểu tượng của máy tính bỏ túi và liên kết hành động đều có `aria-label`; vùng cập nhật động (lịch, đồng hồ, danh sách việc, kết quả máy tính, thông báo biểu mẫu) dùng `aria-live="polite"`; ô nhập của bài 17 có `aria-describedby` trỏ tới dòng thông báo và cập nhật `aria-invalid`; ô đánh dấu việc trong bài 16 thao tác được bằng bàn phím (Tab + Space/Enter); các nút có trạng thái `:focus-visible` rõ ràng.
+- Hiệu ứng chuyển động: thẻ gói bài 24 và các khối giao diện bài 12 → 17 có animation xuất hiện nhẹ, hover nhấc lên/đổi màu; tất cả được tắt tự động khi người dùng bật `prefers-reduced-motion`.
