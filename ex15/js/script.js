@@ -3,8 +3,12 @@ const elKetQua = document.getElementById('ket-qua');
 const banPhim = document.getElementById('ban-phim');
 
 const CAC_PHEP_TOAN = ['+', '−', '×', '÷'];
+const TOI_DA_CHU_SO = 15;
+
 let bieuThuc = '';
 let vuaTinh = false;
+let ketQuaSo = null;
+let ketQuaCuoi = '0';
 
 function laChuSo(c) {
   return c >= '0' && c <= '9';
@@ -15,16 +19,76 @@ function laPhepToan(c) {
 }
 
 function dinhDangBieuThuc(expr) {
-  return expr.replace(/([+−×÷])/g, ' $1 ').replace(/\s+/g, ' ').trim();
+  let chuoi = '';
+  let truoc = null;
+
+  for (let i = 0; i < expr.length; i++) {
+    const c = expr[i];
+    if (laChuSo(c) || c === '.') {
+      chuoi += c;
+      truoc = 'so';
+    } else if (c === '(') {
+      chuoi += '(';
+      truoc = 'mo';
+    } else if (c === ')') {
+      chuoi += ')';
+      truoc = 'dong';
+    } else if (c === '%') {
+      chuoi += '%';
+      truoc = 'phantram';
+    } else if (c === '−' && (truoc === null || truoc === 'toan' || truoc === 'mo')) {
+      chuoi += '−';
+      truoc = 'am';
+    } else {
+      chuoi = chuoi.replace(/ +$/, '') + ' ' + c + ' ';
+      truoc = 'toan';
+    }
+  }
+
+  return chuoi.trim();
+}
+
+// Chuyển kết quả (có thể ở dạng 9e+15, 1e-9) thành chuỗi số thập phân để tính tiếp.
+function soDeTinh(so) {
+  const am = so < 0;
+  const chuoiGoc = String(Math.abs(so));
+  let ketQua;
+
+  if (!/e/i.test(chuoiGoc)) {
+    ketQua = chuoiGoc;
+  } else {
+    const phan = chuoiGoc.toLowerCase().split('e');
+    const mu = parseInt(phan[1], 10);
+    const soPhan = phan[0].split('.');
+    const nguyen = soPhan[0];
+    const le = soPhan[1] || '';
+    const chuSo = nguyen + le;
+    const viTriCham = nguyen.length + mu;
+
+    if (viTriCham <= 0) {
+      ketQua = '0.' + '0'.repeat(-viTriCham) + chuSo;
+    } else if (viTriCham >= chuSo.length) {
+      ketQua = chuSo + '0'.repeat(viTriCham - chuSo.length);
+    } else {
+      ketQua = chuSo.slice(0, viTriCham) + '.' + chuSo.slice(viTriCham);
+    }
+  }
+
+  return (am ? '−' : '') + ketQua;
 }
 
 function dinhDangKetQua(so) {
   if (!isFinite(so)) {
     throw new Error('Khong hop le');
   }
-  const lamTron = Math.round(so * 1e10) / 1e10;
-  const ketQua = Object.is(lamTron, -0) ? 0 : lamTron;
-  if (Math.abs(ketQua) >= 1e12 || (ketQua !== 0 && Math.abs(ketQua) < 1e-9)) {
+  let ketQua = so;
+  if (Math.abs(so) < 1e12) {
+    ketQua = Math.round(so * 1e10) / 1e10;
+  }
+  if (Object.is(ketQua, -0)) {
+    ketQua = 0;
+  }
+  if (Math.abs(ketQua) >= 1e15 || (ketQua !== 0 && Math.abs(ketQua) < 1e-6)) {
     return ketQua.toExponential(6);
   }
   return String(ketQua);
@@ -195,74 +259,123 @@ function tinhGiaTri(expr) {
   return tinhHauTo(sangHauTo(token));
 }
 
-function capNhatManHinh(chayXemTruoc) {
-  elKetQua.classList.remove('loi');
-  elPhepTinh.textContent = dinhDangBieuThuc(bieuThuc);
-  if (!bieuThuc) {
-    elKetQua.textContent = '0';
-    return;
-  }
-  if (chayXemTruoc) {
-    try {
-      elKetQua.textContent = dinhDangKetQua(tinhGiaTri(bieuThuc));
-    } catch (loi) {
-      // giữ nguyên kết quả hợp lệ gần nhất khi biểu thức còn đang nhập dở
-    }
-  }
-}
-
-function demNgoacMo() {
+function demNgoacMo(chuoi) {
+  const s = chuoi === undefined ? bieuThuc : chuoi;
   let dem = 0;
-  for (let i = 0; i < bieuThuc.length; i++) {
-    if (bieuThuc[i] === '(') {
+  for (let i = 0; i < s.length; i++) {
+    if (s[i] === '(') {
       dem++;
-    } else if (bieuThuc[i] === ')') {
+    } else if (s[i] === ')') {
       dem--;
     }
   }
   return dem;
 }
 
+// Bỏ phép toán/dấu mở ngoặc còn treo ở cuối và tự đóng các ngoặc chưa đóng.
+function chuanHoaBieuThuc(expr) {
+  let s = expr;
+  while (s.length) {
+    const cuoi = s.charAt(s.length - 1);
+    if (cuoi === '(' || cuoi === '.' || laPhepToan(cuoi)) {
+      s = s.slice(0, -1);
+      continue;
+    }
+    break;
+  }
+  if (!s) {
+    return '';
+  }
+  const thieu = demNgoacMo(s);
+  if (thieu > 0) {
+    s += ')'.repeat(thieu);
+  }
+  return s;
+}
+
+function kyTuCuoiCua(chuoi) {
+  return chuoi.charAt(chuoi.length - 1);
+}
+
 function kyTuCuoi() {
-  return bieuThuc.charAt(bieuThuc.length - 1);
+  return kyTuCuoiCua(bieuThuc);
+}
+
+function batDauMoi() {
+  bieuThuc = '';
+  vuaTinh = false;
+  ketQuaSo = null;
+  ketQuaCuoi = '0';
+  elKetQua.classList.remove('loi');
+  elKetQua.textContent = '0';
+}
+
+function capNhatManHinh(chayXemTruoc) {
+  elKetQua.classList.remove('loi');
+  elPhepTinh.textContent = dinhDangBieuThuc(bieuThuc);
+  if (!bieuThuc) {
+    ketQuaCuoi = '0';
+    elKetQua.textContent = '0';
+    return;
+  }
+  if (chayXemTruoc) {
+    try {
+      const chuan = chuanHoaBieuThuc(bieuThuc);
+      if (chuan) {
+        ketQuaCuoi = dinhDangKetQua(tinhGiaTri(chuan));
+      }
+      elKetQua.textContent = ketQuaCuoi;
+    } catch (loi) {
+      elKetQua.textContent = ketQuaCuoi;
+    }
+  }
 }
 
 function bamPhim(phim) {
   if (phim === 'clear') {
-    bieuThuc = '';
-    vuaTinh = false;
-    elKetQua.classList.remove('loi');
+    batDauMoi();
     elPhepTinh.textContent = '';
-    elKetQua.textContent = '0';
+    return;
+  }
+
+  if (phim === 'lui') {
+    if (vuaTinh) {
+      batDauMoi();
+      elPhepTinh.textContent = '';
+      return;
+    }
+    bieuThuc = bieuThuc.slice(0, -1);
+    capNhatManHinh(true);
     return;
   }
 
   if (phim === '=') {
-    if (!bieuThuc) {
+    const chuan = chuanHoaBieuThuc(bieuThuc);
+    if (!chuan) {
       return;
     }
     try {
-      const ketQua = tinhGiaTri(bieuThuc);
+      const ketQua = tinhGiaTri(chuan);
       const ketQuaText = dinhDangKetQua(ketQua);
-      elPhepTinh.textContent = dinhDangBieuThuc(bieuThuc) + ' =';
+      elPhepTinh.textContent = dinhDangBieuThuc(chuan) + ' =';
       elKetQua.classList.remove('loi');
       elKetQua.textContent = ketQuaText;
-      bieuThuc = ketQuaText;
+      ketQuaSo = ketQua;
+      ketQuaCuoi = ketQuaText;
+      bieuThuc = '';
       vuaTinh = true;
     } catch (loi) {
-      elPhepTinh.textContent = dinhDangBieuThuc(bieuThuc) + ' =';
+      batDauMoi();
+      elPhepTinh.textContent = dinhDangBieuThuc(chuan) + ' =';
       elKetQua.textContent = 'Lỗi';
       elKetQua.classList.add('loi');
-      bieuThuc = '';
-      vuaTinh = false;
     }
     return;
   }
 
   if (laChuSo(phim) || phim === '.') {
     if (vuaTinh) {
-      bieuThuc = '';
-      vuaTinh = false;
+      batDauMoi();
     }
     if (phim === '.') {
       const manhCuoi = bieuThuc.split(/[+−×÷()%]/).pop();
@@ -280,6 +393,8 @@ function bamPhim(phim) {
     const manhSo = bieuThuc.split(/[+−×÷()%]/).pop();
     if (manhSo === '0' && laChuSo(phim)) {
       bieuThuc = bieuThuc.slice(0, -1) + phim;
+    } else if (laChuSo(phim) && manhSo.replace('.', '').length >= TOI_DA_CHU_SO) {
+      return;
     } else {
       bieuThuc += phim;
     }
@@ -287,31 +402,43 @@ function bamPhim(phim) {
     return;
   }
 
-  if (phim === '()') {
+  if (phim === '(' || phim === '()') {
+    if (phim === '()' && !vuaTinh) {
+      const cuoiDong = kyTuCuoi();
+      if (demNgoacMo() > 0 && (laChuSo(cuoiDong) || cuoiDong === ')' || cuoiDong === '%')) {
+        bieuThuc += ')';
+        capNhatManHinh(true);
+        return;
+      }
+    }
     if (vuaTinh) {
-      vuaTinh = false;
+      batDauMoi();
+    }
+    if (kyTuCuoi() === '.') {
+      bieuThuc = bieuThuc.slice(0, -1);
     }
     const cuoi = kyTuCuoi();
-    if (demNgoacMo() > 0 && (laChuSo(cuoi) || cuoi === ')' || cuoi === '%')) {
-      bieuThuc += ')';
-    } else if (!bieuThuc || laPhepToan(cuoi) || cuoi === '(') {
+    if (!bieuThuc || laPhepToan(cuoi) || cuoi === '(') {
       bieuThuc += '(';
-    } else if (laChuSo(cuoi) || cuoi === ')' || cuoi === '%') {
-      bieuThuc += '×(';
     } else {
-      bieuThuc += '(';
+      bieuThuc += '×(';
     }
     capNhatManHinh(true);
     return;
   }
 
-  if (phim === '(' || phim === ')') {
-    bamPhim('()');
+  if (phim === ')') {
+    const cuoi = kyTuCuoi();
+    if (demNgoacMo() > 0 && (laChuSo(cuoi) || cuoi === ')' || cuoi === '%')) {
+      bieuThuc += ')';
+      capNhatManHinh(true);
+    }
     return;
   }
 
   if (laPhepToan(phim)) {
     if (vuaTinh) {
+      bieuThuc = soDeTinh(ketQuaSo);
       vuaTinh = false;
     }
     if (!bieuThuc) {
@@ -321,20 +448,34 @@ function bamPhim(phim) {
       }
       return;
     }
-    const cuoi = kyTuCuoi();
-    if (cuoi === '.') {
+    if (kyTuCuoi() === '.') {
       bieuThuc = bieuThuc.slice(0, -1);
     }
-    if (laPhepToan(kyTuCuoi())) {
-      bieuThuc = bieuThuc.slice(0, -1) + phim;
-    } else if (kyTuCuoi() === '(') {
-      if (phim === '−') {
-        bieuThuc += phim;
+    const cuoi = kyTuCuoi();
+    const haiCuoi = bieuThuc.slice(-2);
+    if (!laPhepToan(cuoi)) {
+      if (cuoi === '(') {
+        if (phim === '−') {
+          bieuThuc += '−';
+        }
       } else {
-        return;
+        bieuThuc += phim;
       }
+    } else if (phim === '−' && (cuoi === '×' || cuoi === '÷')) {
+      bieuThuc += '−';
+    } else if (phim === '−' && (haiCuoi === '×−' || haiCuoi === '÷−')) {
+      return;
     } else {
-      bieuThuc += phim;
+      const moi = bieuThuc.replace(/[+−×÷]+$/, '');
+      if (!moi) {
+        if (phim === '−') {
+          bieuThuc = '−';
+        }
+      } else if (kyTuCuoiCua(moi) === '(') {
+        bieuThuc = phim === '−' ? moi + '−' : moi;
+      } else {
+        bieuThuc = moi + phim;
+      }
     }
     capNhatManHinh(false);
     return;
@@ -342,6 +483,7 @@ function bamPhim(phim) {
 
   if (phim === '%') {
     if (vuaTinh) {
+      bieuThuc = soDeTinh(ketQuaSo);
       vuaTinh = false;
     }
     const cuoi = kyTuCuoi();
@@ -357,6 +499,9 @@ banPhim.addEventListener('click', function (event) {
   if (!nut) {
     return;
   }
+  if (event.detail > 0) {
+    nut.blur();
+  }
   bamPhim(nut.dataset.phim);
 });
 
@@ -365,6 +510,10 @@ document.addEventListener('keydown', function (event) {
     return;
   }
   const phim = event.key;
+  const trenNut = event.target instanceof Element ? event.target.closest('button') : null;
+  if (trenNut && (phim === 'Enter' || phim === ' ')) {
+    return;
+  }
   if (/^[0-9.]$/.test(phim)) {
     bamPhim(phim);
   } else if (phim === '+') {
@@ -378,23 +527,17 @@ document.addEventListener('keydown', function (event) {
     bamPhim('÷');
   } else if (phim === '%') {
     bamPhim('%');
-  } else if (phim === '(' || phim === ')') {
-    bamPhim('()');
+  } else if (phim === '(') {
+    bamPhim('(');
+  } else if (phim === ')') {
+    bamPhim(')');
   } else if (phim === 'Enter' || phim === '=') {
     event.preventDefault();
     bamPhim('=');
-  } else if (phim === 'Escape' || phim === 'c' || phim === 'C') {
+  } else if (phim === 'Escape' || phim === 'Delete' || phim === 'c' || phim === 'C') {
     bamPhim('clear');
   } else if (phim === 'Backspace') {
     event.preventDefault();
-    if (vuaTinh) {
-      bieuThuc = '';
-      vuaTinh = false;
-      elPhepTinh.textContent = '';
-      elKetQua.textContent = '0';
-    } else {
-      bieuThuc = bieuThuc.slice(0, -1);
-      capNhatManHinh(true);
-    }
+    bamPhim('lui');
   }
 });
