@@ -96,5 +96,13 @@
     <p class="mb-0">© 2026 CSE.TLU - Bootstrap 6.</p>
   </footer>
 
+  <script type="module">
+    const menu = document.getElementById('menu');
+    const nutMenu = document.querySelector('[data-bs-toggle="drawer"][data-bs-target="#menu"]');
+
+    menu.addEventListener('show.bs.drawer', () => nutMenu.setAttribute('aria-expanded', 'true'));
+    menu.addEventListener('hide.bs.drawer', () => nutMenu.setAttribute('aria-expanded', 'false'));
+  </script>
+
 </body>
 </html>
